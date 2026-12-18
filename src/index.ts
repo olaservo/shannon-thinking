@@ -35,12 +35,12 @@ Key features:
 - Ability to mark steps for re-examination with new information
 - Experimental validation alongside formal proofs
 - Explicit tracking of assumptions and dependencies
-- Confidence levels for each step
+- Uncertainty levels for each step
 - Rich feedback and validation results
 
 Parameters explained:
 - thoughtType: Type of thinking step (PROBLEM_DEFINITION, CONSTRAINTS, MODEL, PROOF, IMPLEMENTATION)
-- uncertainty: Confidence level in the current thought (0-1)
+- uncertainty: Uncertainty level in the current thought (0-1, where 0 = certain and 1 = completely uncertain)
 - dependencies: Which previous thoughts this builds upon
 - assumptions: Explicit listing of assumptions made
 - isRevision: Whether this revises an earlier thought
@@ -82,7 +82,7 @@ Each thought can build on, revise, or re-examine previous steps, creating a flex
       },
       uncertainty: {
         type: "number",
-        description: "Confidence level (0-1)",
+        description: "Uncertainty level in the current thought (0-1, where 0 = certain and 1 = completely uncertain)",
         minimum: 0,
         maximum: 1
       },

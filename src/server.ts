@@ -149,7 +149,7 @@ export class ShannonThinkingServer {
     };
 
     const prefix = typeColors[thoughtType](`${typeSymbols[thoughtType]} ${thoughtType.toUpperCase()}`);
-    const confidenceDisplay = `[Confidence: ${(uncertainty * 100).toFixed(1)}%]`;
+    const confidenceDisplay = `[Uncertainty: ${(uncertainty * 100).toFixed(1)}%]`;
     const dependencyDisplay = dependencies.length > 0 ? 
       `[Builds on thoughts: ${dependencies.join(', ')}]` : '';
 
