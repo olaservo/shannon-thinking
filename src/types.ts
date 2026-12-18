@@ -11,7 +11,7 @@ export interface ShannonThoughtData {
   thoughtType: ThoughtType;
   thoughtNumber: number;
   totalThoughts: number;
-  uncertainty: number; // 0-1
+  uncertainty: number; // Uncertainty level in the current thought (0-1, where 0 = certain and 1 = completely uncertain)
   dependencies: number[]; // thought numbers this builds on
   assumptions: string[]; // explicit list of assumptions
   nextThoughtNeeded: boolean;
