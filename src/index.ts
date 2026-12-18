@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { Server } from "@modelcontextprotocol/server";
 import type { Tool } from "@modelcontextprotocol/server";
 import { ThoughtType, ShannonThoughtData } from "./types.js";
@@ -200,45 +200,46 @@ Each thought can build on, revise, or re-examine previous steps, creating a flex
   }
 };
 
-const server = new Server(
-  {
-    name: "shannon-thinking-server",
-    version: "0.2.0",
-  },
-  {
-    capabilities: {
-      tools: {},
-    },
-  }
-);
-
 const thinkingServer = new ShannonThinkingServer();
 
-server.setRequestHandler('tools/list', async () => ({
-  tools: [SHANNON_THINKING_TOOL],
-}));
+function createServer(): Server {
+  const server = new Server(
+    {
+      name: "shannon-thinking-server",
+      version: "0.2.0",
+    },
+    {
+      capabilities: {
+        tools: {},
+      },
+    }
+  );
 
-server.setRequestHandler('tools/call', async (request) => {
-  if (request.params.name === "shannonthinking") {
-    return thinkingServer.processThought(request.params.arguments);
-  }
+  server.setRequestHandler('tools/list', async () => ({
+    tools: [SHANNON_THINKING_TOOL],
+  }));
 
-  return {
-    content: [{
-      type: "text",
-      text: `Unknown tool: ${request.params.name}`
-    }],
-    isError: true
-  };
-});
+  server.setRequestHandler('tools/call', async (request) => {
+    if (request.params.name === "shannonthinking") {
+      return thinkingServer.processThought(request.params.arguments);
+    }
 
-async function runServer() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.error("Shannon Thinking MCP Server running on stdio");
+    return {
+      content: [{
+        type: "text",
+        text: `Unknown tool: ${request.params.name}`
+      }],
+      isError: true
+    };
+  });
+
+  return server;
 }
 
-runServer().catch((error) => {
+try {
+  serveStdio(createServer);
+  console.error("Shannon Thinking MCP Server running on stdio");
+} catch (error) {
   console.error("Fatal error running server:", error);
   process.exit(1);
-});
+}
